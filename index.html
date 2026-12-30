@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ของขวัญของเอญ่าา ✨</title>
+  <style>
+    :root {
+      --bg1: #140c29;
+      --bg2: #34185a;
+      --accent: #ff8fab;
+      --gold: #ffd166;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2) 65%, #190d29);
+      overflow-x: hidden;
+    }
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 96px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 143, 171, 0.2);
+      border: 1px solid rgba(255, 143, 171, 0.5);
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 6px 0 14px; font-size: clamp(26px, 5vw, 40px); }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      transition: transform .15s, background .2s;
+    }
+    button:hover { transform: translateY(-1px); background: rgba(255,255,255,0.26); }
+    button.primary { background: var(--gold); color: #1b132b; font-weight: 700; }
+    .scene { display: none; animation: fade .35s ease; }
+    .scene.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .book {
+      margin: 20px auto;
+      max-width: 560px;
+      background: #fff8f5;
+      color: #2b1d2e;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      line-height: 1.8;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .polaroid {
+      background: #fff;
+      color: #222;
+      padding: 18px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,.3);
+      line-height: 1.6;
+    }
+    .polaroid small {
+      display: block;
+      margin-top: 8px;
+      color: #6b5b73;
+    }
+    .countdown { font-size: 72px; font-weight: 800; color: var(--gold); margin: 36px 0; }
+    .ny-box {
+      max-width: 600px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      padding: 24px;
+      border-radius: 18px;
+      line-height: 1.8;
+      backdrop-filter: blur(8px);
+    }
+    .footer-note {
+      margin-top: 28px;
+      font-size: 13px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+    .secret-dot {
+      display: inline-block;
+      cursor: pointer;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .skyline {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 70px;
+      background: repeating-linear-gradient(
+        90deg,
+        #0b0718 0 28px, #160f2e 28px 46px, #0e0920 46px 75px, transparent 75px 82px
+      );
+      opacity: .75;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="app">
+    <div class="badge">Lal rak aya makkๆ</div>
+    <h1>ของขวัญปีใหม่ของเอญ่าา🤍</h1>
+
+    <div class="nav">
+      <button onclick="showScene('fireworks')">1. พลุ ุ🎆</button>
+      <button onclick="showScene('memories')">2. การ์ดความทรงจำ ำ</button>
+      <button onclick="showScene('book')">3. สมุดด Our Story</button>
+      <button class="primary" onclick="startCountdown()">4. นับถอยหลังง</button>
+    </div>
+
+    <!-- เปลี่ยน src ด้านล่างเป็นลิงก์ไฟล์เสียงตรง (.mp3) ของเพลงฤดูใหม่ (T_047) ที่น้องลัลมีสิทธิ์ใช้งาน -->
+    <audio id="loveAudio" src="YOUR_DIRECT_AUDIO_URL.mp3" autoplay loop playsinline preload="auto"></audio>
+
+    <section id="fireworks" class="scene active">
+      <p style="line-height:1.8; max-width:520px; margin:0 auto 18px;">
+        ลัลลองทำเว็บนี้ขึ้นมาให้เอญ่าโดยเฉพาะเลยนะะ ถึงจะไม่ได้อลังการเหมือนเว็บโปรๆโหดๆเฟี้ยวๆ แต่ตั้งใจทำทุกหน้าเลยย ลองแตะหน้าจอหรือกดปุ่มด้านล่างเพื่อจุดพลุด้วยกันนะะ676767
+      </p>
+      <button class="primary" onclick="burst(innerWidth/2, innerHeight*0.35)">จุดพลุเลยยauann</button>
+    </section>
+
+    <section id="memories" class="scene">
+      <p>ลองกดที่การ์ดแต่ละใบนะะ มีข้อความที่ลัลอยากบอกเอญ่าซ่อนอยู่ข้างในน 💌</p>
+      <div class="grid-cards" id="polaroidList"></div>
+    </section>
+
+    <section id="book" class="scene">
+      <div class="book">
+        <h2 id="bookMonth"></h2>
+        <p id="bookNote"></p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;">
+          <button style="color:#222;background:#eee" onclick="prevPage()">ก่อนหน้า</button>
+          <button class="primary" onclick="nextPage()">ถัดไป</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="countdown" class="scene">
+      <div id="countNum" class="countdown">3</div>
+      <div id="nyMessage" class="ny-box" style="display:none;">
+        <h2>Happy New Year นะเอญ่าา 🎉</h2>
+        <p>
+          ปีใหม่นี้ลัลขอให้เอญ่ายิ้มได้เย้ออๆมีแต่เรื่องดีๆเข้ามาในชีวิตต ถ้ามีวันไหนที่เหนื่อยหรือไม่สบายจัย กาอย่าลืมนะว่ายังมีลัลคอยอยู่ข้างงๆ และรับฟังเอญ่าเสมอเลยย ขอให้ปีนี้เป็นปีที่ใจดีกับเอญ่ามั่กกๆ และขอให้เราได้ยุด้วยกันแบบนี้ไปเรื่อยๆเลยนะะ
+        </p>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      เว็บนี้ลัลตั้งใจทำขึ้นมาเพื่อเอญ่าคนเดียวเลยนะะ ขอบคุณที่เข้ามาเป็นเรื่องราวดี ีๆ ของลัลล ❤️<br>
+      <span class="secret-dot" onclick="alert('ข้อความลับสำหรับเอญ่าคนเดียวว:\n\nขอบคุณที่อยู่ข้างกันเสมอนะะ เราอาจจะเผลอทำอะไรที่เอญ่าไม่โอเคหรือไม่สบายใจเรากาขอท่ดด้วยนะะ แต่ถึงยังงัยเราก้อยากยุกับเอญ่าตลอดเลยนะะ รักauann')">แตะตรงนี้เพื่อเปิดอ่านข้อความลับบ</span>
+    </div>
+  </div>
+  <div class="skyline"></div>
+
+  <script>
+    const storyPages = [
+      {
+        month: 'ความทรงจำที่ 1',
+        note: 'ตั้งแต่มีเอญ่าเข้ามาในชีวิตต วันธรรมดาของเราก้พิเศษขึ้นเย้ออเลยย ไม่ว่าจะเป็นเรื่องเล็กๆ หรือวันที่เหนื่อยแค่ไหนน แค่ได้คุยกับเอญ่าก็รู้สึกดีขึ้นตลอดเลยย ขอบคุณที่เป็นความสบายใจให้ลัลนะะ'
+      },
+      {
+        month: 'ความทรงจำที่ 2',
+        note: 'ขอบคุณที่คอยยุข้างๆกันน คอยรับฟัง และเข้าใจกันเสมอนะะ ถึงบางทีเราอาจจะมีความที่ไม่โอหรือแอบนอยกันบ้างง แต่ลัลก็ยังดีจัยมากกๆ ที่มีเอญ่าคอยยุข้างๆกันตลอดนะะ'
+      },
+      {
+        month: 'ปีใหม่นี้ ้',
+        note: 'ขอให้ปีใหม่นี้เป็นปีที่ดีมากๆ ของเอญ่าเลยนะะ ไม่ว่าจะตั้งใจทำอะไรหรือมีเป้าหมายไหนน ลัลก็ขอให้สมหวังทุกอย่างเลยย และหวังว่าปีนี้เราจะได้มีเวลาดีๆ ร่วมกันอีกเย้ออๆเลยนะะ'
+      }
+    ];
+
+    let pageIdx = 0;
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+    function renderBook() {
+      const p = storyPages[pageIdx];
+      bookMonth.textContent = p.month;
+      bookNote.textContent = p.note;
+    }
+    function nextPage() { pageIdx = (pageIdx + 1) % storyPages.length; renderBook(); }
+    function prevPage() { pageIdx = (pageIdx - 1 + storyPages.length) % storyPages.length; renderBook(); }
+
+    polaroidList.innerHTML = storyPages.map(p => `
+      <div class="polaroid" onclick="alert('${p.month}\\n\\n${p.note}')">
+        <strong>${p.month}</strong>
+        <small>แตะเพื่ออ่านข้อความ</small>
+      </div>
+    `).join('');
+
+    const loveAudio = document.getElementById('loveAudio');
+    let audioUnlocked = false;
+    function tryPlayAudio() {
+      if (!loveAudio || !loveAudio.getAttribute('src') || loveAudio.getAttribute('src').includes('YOUR_DIRECT_AUDIO_URL')) return;
+      loveAudio.play().then(() => {
+        audioUnlocked = true;
+      }).catch(() => {});
+    }
+    addEventListener('load', tryPlayAudio);
+    addEventListener('pointerdown', () => {
+      if (!audioUnlocked) tryPlayAudio();
+    }, { passive: true });
+
+    function startCountdown() {
+      showScene('countdown');
+      nyMessage.style.display = 'none';
+      let n = 3;
+      countNum.textContent = n;
+      const t = setInterval(() => {
+        n--;
+        if (n > 0) countNum.textContent = n;
+        else {
+          clearInterval(t);
+          countNum.textContent = '🎆';
+          nyMessage.style.display = 'block';
+          for (let i = 0; i < 6; i++) setTimeout(() => burst(Math.random()*innerWidth, Math.random()*innerHeight*0.5), i*250);
+        }
+      }, 900);
+    }
+
+    const canvas = document.getElementById('fx');
+    const ctx = canvas.getContext('2d');
+    let parts = [];
+    function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+    function burst(x, y) {
+      const colors = ['#ffd166', '#ff8fab', '#4ecdc4', '#c77dff', '#fff'];
+      for (let i = 0; i < 45; i++) {
+        const a = (Math.PI * 2 * i) / 45 + Math.random() * 0.2;
+        const sp = 2 + Math.random() * 5;
+        parts.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 60, color: colors[i%colors.length] });
+      }
+    }
+    addEventListener('pointerdown', e => burst(e.clientX, e.clientY));
+    (function loop() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      parts = parts.filter(p => p.life > 0);
+      for (const p of parts) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life--;
+        ctx.globalAlpha = p.life / 60;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    })();
+    renderBook();
+  </script>
+</body>
+</html>
